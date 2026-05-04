@@ -1,0 +1,88 @@
+/* Container */
+.adminContainer {
+  min-width: 1000px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--secondary-color, #fefefe);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px var(--primary-dark-shadow, rgba(19, 0, 93, 0.46));
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--text-color, #000);
+}
+
+/* Heading */
+.heading {
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark, hsl(252, 100%, 18%));
+  font-weight: 700;
+}
+
+/* Loading */
+.loadingText {
+  color: var(--primary-dark);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* Users List */
+.userList {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.userItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background-color: var(--accent-color, #e6e6e6);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+/* Delete Button */
+.deleteBtn {
+  background-color: #e53935;
+  color: var(--on-primary, #fff);
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(229, 57, 53, 0.5);
+}
+
+.deleteBtn:hover {
+  background-color: #c62828;
+  box-shadow: 0 4px 8px rgba(198, 40, 40, 0.7);
+}
+
+/* Modal overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal content */
+.modalContent {
+  background-color: var(--secondary-color, white);
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}

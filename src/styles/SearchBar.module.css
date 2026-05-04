@@ -1,0 +1,223 @@
+@import './variables.css';
+
+.searchForm {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.poda {
+  position: relative;
+  width: min(760px, 92vw);
+  height: 64px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poda::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 24px;
+  background: conic-gradient(
+    from 180deg,
+    rgba(0, 0, 0, 0),
+    color-mix(in srgb, var(--primary-color) 78%, transparent),
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0) 55%,
+    color-mix(in srgb, var(--primary-dark) 78%, transparent),
+    rgba(0, 0, 0, 0) 85%,
+    rgba(0, 0, 0, 0)
+  );
+  filter: blur(22px);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glow,
+.darkBorderBg,
+.white,
+.border {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow {
+  filter: blur(28px);
+  opacity: 0.35;
+}
+
+.glow::before {
+  content: "";
+  position: absolute;
+  inset: -220px;
+  background: conic-gradient(
+    rgba(0, 0, 0, 0),
+    color-mix(in srgb, var(--primary-color) 75%, transparent),
+    rgba(0, 0, 0, 0) 28%,
+    rgba(0, 0, 0, 0) 50%,
+    color-mix(in srgb, var(--primary-dark) 78%, transparent),
+    rgba(0, 0, 0, 0) 74%
+  );
+  transform: rotate(60deg);
+  transition: transform 2s ease;
+}
+
+.darkBorderBg {
+  filter: blur(3px);
+  opacity: 0.55;
+}
+
+.darkBorderBg::before {
+  content: "";
+  position: absolute;
+  inset: -180px;
+  background: conic-gradient(
+    rgba(0, 0, 0, 0),
+    color-mix(in srgb, var(--primary-dark) 85%, transparent),
+    rgba(0, 0, 0, 0) 12%,
+    rgba(0, 0, 0, 0) 52%,
+    color-mix(in srgb, var(--primary-color) 85%, transparent),
+    rgba(0, 0, 0, 0) 64%
+  );
+  transform: rotate(82deg);
+  transition: transform 2s ease;
+}
+
+.white {
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+.white::before {
+  content: "";
+  position: absolute;
+  inset: -220px;
+  background: conic-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    color-mix(in srgb, var(--primary-color) 55%, white),
+    rgba(0, 0, 0, 0) 10%,
+    rgba(0, 0, 0, 0) 50%,
+    color-mix(in srgb, var(--primary-dark) 55%, white),
+    rgba(0, 0, 0, 0) 60%
+  );
+  filter: brightness(1.12);
+  transform: rotate(83deg);
+  transition: transform 2s ease;
+}
+
+.border {
+  filter: blur(0.6px);
+  opacity: 0.95;
+}
+
+.border::before {
+  content: "";
+  position: absolute;
+  inset: -220px;
+  background: conic-gradient(
+    color-mix(in srgb, var(--border-color) 40%, transparent),
+    color-mix(in srgb, var(--primary-color) 75%, transparent) 7%,
+    color-mix(in srgb, var(--border-color) 40%, transparent) 16%,
+    color-mix(in srgb, var(--border-color) 40%, transparent) 50%,
+    color-mix(in srgb, var(--primary-dark) 70%, transparent) 62%,
+    color-mix(in srgb, var(--border-color) 40%, transparent) 66%
+  );
+  transform: rotate(70deg);
+  transition: transform 2s ease;
+}
+
+.poda:hover .darkBorderBg::before {
+  transform: rotate(-98deg);
+}
+
+.poda:hover .glow::before {
+  transform: rotate(-120deg);
+}
+
+.poda:hover .white::before {
+  transform: rotate(-97deg);
+}
+
+.poda:hover .border::before {
+  transform: rotate(-110deg);
+}
+
+.poda:focus-within .darkBorderBg::before,
+.poda:focus-within .glow::before,
+.poda:focus-within .white::before,
+.poda:focus-within .border::before {
+  transform: rotate(430deg);
+  transition: transform 4s ease;
+}
+
+.main {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-1);
+  z-index: 1;
+}
+
+.searchIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: var(--primary-dark);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 70%, transparent), var(--surface-1));
+  border: 1px solid var(--border-color);
+}
+
+.input {
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--input-text);
+  width: 100%;
+  font-size: 1.05rem;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.filterSlot {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .poda {
+    width: 100%;
+  }
+
+  .main {
+    height: 100%;
+  }
+
+  .searchIcon {
+    width: 38px;
+    height: 38px;
+  }
+}

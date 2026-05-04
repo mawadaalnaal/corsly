@@ -1,0 +1,857 @@
+@import './variables.css';
+
+.home {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 100px 8% 0;
+    height: 100vh;
+    background-color: transparent;
+    flex-wrap: wrap;
+    gap: 50px;
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+.ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.ambient::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background:
+        radial-gradient(520px 260px at 22% 28%, color-mix(in srgb, var(--primary-color) 18%, transparent), transparent 70%),
+        radial-gradient(520px 260px at 78% 62%, color-mix(in srgb, var(--primary-dark) 16%, transparent), transparent 70%);
+    filter: blur(18px);
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0);
+    animation: ambient-drift 20s ease-in-out infinite;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(18px) saturate(1.35);
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0);
+    mix-blend-mode: multiply;
+}
+
+html[data-theme='dark'] .shape {
+    opacity: 0.58;
+    filter: blur(22px) saturate(1.55);
+    mix-blend-mode: screen;
+}
+
+.shapeA,
+.shapeB,
+.shapeC,
+.shapeD {
+    will-change: transform;
+}
+
+.spinnerWrap {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.9;
+    filter: drop-shadow(0 18px 44px color-mix(in srgb, var(--primary-color) 14%, transparent));
+    --spinner-size: 96px;
+}
+
+.spinnerWrapA {
+    top: 18%;
+    right: 12%;
+    --spinner-size: 70px;
+    animation: float-spinner-a 12s ease-in-out infinite;
+}
+
+.spinnerWrapB {
+    bottom: 14%;
+    left: 14%;
+    --spinner-size: 60px;
+    opacity: 0.75;
+    animation: float-spinner-b 14s ease-in-out infinite;
+}
+
+.spinner {
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border-radius: 999px;
+    background-image: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary-color) 80%, white),
+        color-mix(in srgb, var(--primary-dark) 88%, transparent)
+    );
+    animation: spinning82341 1.7s linear infinite;
+    filter: blur(0.6px);
+    box-shadow:
+        0px -6px 22px 0px color-mix(in srgb, var(--primary-color) 55%, transparent),
+        0px 8px 26px 0px color-mix(in srgb, var(--primary-dark) 45%, transparent);
+    display: grid;
+    place-items: center;
+}
+
+.spinnerInner {
+    width: var(--spinner-size);
+    height: var(--spinner-size);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--app-bg) 88%, transparent);
+    filter: blur(9px);
+}
+
+html[data-theme='dark'] .spinnerInner {
+    background-color: rgba(0, 0, 0, 0.70);
+}
+
+@keyframes spinning82341 {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float-spinner-a {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-22px, 14px, 0); }
+    100% { transform: translate3d(10px, -10px, 0); }
+}
+
+@keyframes float-spinner-b {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(18px, -14px, 0); }
+    100% { transform: translate3d(-10px, 8px, 0); }
+}
+
+.shapeA {
+    width: 360px;
+    height: 360px;
+    top: -140px;
+    right: 10%;
+    background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--primary-color) 55%, transparent), transparent 62%),
+        radial-gradient(circle at 70% 70%, color-mix(in srgb, var(--primary-dark) 45%, transparent), transparent 68%);
+    animation: float-a 14s ease-in-out infinite;
+}
+
+.shapeB {
+    width: 420px;
+    height: 420px;
+    bottom: -180px;
+    left: 6%;
+    background: radial-gradient(circle at 30% 35%, color-mix(in srgb, var(--primary-dark) 40%, transparent), transparent 62%),
+        radial-gradient(circle at 65% 60%, color-mix(in srgb, var(--primary-color) 38%, transparent), transparent 70%);
+    animation: float-b 16s ease-in-out infinite;
+}
+
+.shapeC {
+    width: 280px;
+    height: 280px;
+    top: 22%;
+    left: 38%;
+    background: radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--primary-color) 30%, transparent), transparent 66%),
+        radial-gradient(circle at 70% 70%, color-mix(in srgb, var(--primary-dark) 26%, transparent), transparent 72%);
+    animation: float-c 20s ease-in-out infinite;
+    opacity: 0.55;
+}
+
+.shapeD {
+    width: 520px;
+    height: 190px;
+    top: 12%;
+    left: -120px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+        transparent,
+        color-mix(in srgb, var(--primary-color) 22%, transparent),
+        transparent
+    );
+    filter: blur(18px);
+    opacity: 0.45;
+    animation: sweep 14s ease-in-out infinite;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.imageSection {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes float-a {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(-26px, 18px, 0) scale(1.03); }
+    100% { transform: translate3d(8px, -12px, 0) scale(0.99); }
+}
+
+@keyframes float-b {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(22px, -16px, 0) scale(1.04); }
+    100% { transform: translate3d(-10px, 10px, 0) scale(1.0); }
+}
+
+@keyframes float-c {
+    0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50% { transform: translate3d(14px, 20px, 0) rotate(8deg); }
+    100% { transform: translate3d(-14px, -10px, 0) rotate(-6deg); }
+}
+
+@keyframes sweep {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(140px, 26px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ambient-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-18px, 16px, 0) scale(1.03); }
+    100% { transform: translate3d(10px, -12px, 0) scale(1.01); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shape {
+        animation: none;
+    }
+
+    .ambient::after {
+        animation: none;
+    }
+
+    .spinnerWrap,
+    .spinner {
+        animation: none;
+    }
+}
+.content {
+    flex: 1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 300px;
+    max-width: 600px;
+    margin-right: 50px;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    font-weight: 700;
+
+    line-height: 1;
+    width: 100%;
+    text-align: right;
+    margin-bottom: 5rem;
+}
+
+.description {
+    font-size: 1.6rem;
+    color: var(--muted-text);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    font-weight: 500;
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    text-align: right;
+}
+
+.coursesButton {
+    background: var(--primary-dark);
+    color: var(--on-primary);
+    border: none;
+    padding: 15px 45px;
+    border-radius: 35px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--glow-primary);
+    font-weight: 200;
+    font-family: 'Noto Kufi Arabic', sans-serif;
+    align-self: flex-end;
+    margin-right: 0;
+}
+.coursesButton:hover{
+    background: var(--primary-color);
+}
+.imageSection {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 300px;
+    padding-left: 80px;
+    margin-left: 50px;
+}
+
+.homeImage {
+    width:80vw;
+   height: 80vh;
+    object-fit: contain;
+    filter: var(--media-filter);
+}
+
+
+
+/* Responsive Design - No Scroll Guaranteed */
+
+/* Large Desktop (1200px and up) */
+@media screen and (min-width: 1200px) {
+    .home {
+        padding: 80px 8% 0;
+        gap: 60px;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    .title {
+        font-size: 4.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .description {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+    
+    .homeImage {
+        width: 65vw;
+        height: 65vh;
+    }
+}
+
+/* Desktop (992px - 1199px) */
+@media screen and (max-width: 1199px) and (min-width: 992px) {
+    .home {
+        padding: 70px 6% 0;
+        gap: 50px;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    .title {
+        font-size: 3.8rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .description {
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .homeImage {
+        width: 70vw;
+        height: 70vh;
+    }
+}
+
+/* Tablet Landscape (768px - 991px) */
+@media screen and (max-width: 991px) and (min-width: 768px) {
+    .home {
+        flex-direction: column;
+        padding: 60px 5% 0;
+        gap: 25px;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+    }
+    
+    .title {
+        font-size: 3rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .description {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 1.1rem;
+        padding: 10px 25px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+    }
+    
+    .homeImage {
+        width: 75vw;
+        height: 45vh;
+    }
+}
+
+/* Tablet Portrait (576px - 767px) */
+@media screen and (max-width: 767px) and (min-width: 576px) {
+    .home {
+        flex-direction: column;
+        padding: 0 4%;
+        justify-content: flex-start;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        gap: 20px;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 2.8rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .description {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 1.1rem;
+        padding: 8px 25px;
+        gap: 8px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .homeImage {
+        width: 80vw;
+        height: 35vh;
+    }
+}
+
+/* Mobile Large (425px - 575px) */
+@media screen and (max-width: 575px) and (min-width: 425px) {
+    .home {
+        flex-direction: column;
+        padding: 0 3%;
+        justify-content: flex-start;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        gap: 15px;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 2.2rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+        text-align: center;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 1rem;
+        padding: 6px 20px;
+        gap: 6px;
+        border-radius: 20px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .homeImage {
+        width: 85vw;
+        height: 30vh;
+    }
+}
+
+/* Mobile Medium (375px - 424px) */
+@media screen and (max-width: 424px) and (min-width: 375px) {
+    .home {
+        flex-direction: column;
+        padding: 0 2%;
+        justify-content: flex-start;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        gap: 10px;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: 0.8rem;
+    }
+    
+    .description {
+        font-size: 0.9rem;
+        text-align: center;
+        margin-bottom: 0.8rem;
+        line-height: 1.3;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 0.9rem;
+        padding: 5px 15px;
+        gap: 5px;
+        border-radius: 15px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .homeImage {
+        width: 90vw;
+        height: 25vh;
+    }
+}
+
+/* Mobile Small (320px - 374px) */
+@media screen and (max-width: 374px) {
+    .home {
+        flex-direction: column;
+        padding: 0 1%;
+        justify-content: flex-start;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        gap: 8px;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .description {
+        font-size: 0.8rem;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        line-height: 1.2;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 0.8rem;
+        padding: 4px 12px;
+        gap: 4px;
+        border-radius: 12px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .homeImage {
+        width: 95vw;
+        height: 20vh;
+    }
+}
+
+/* Extra Small Screens (280px - 319px) */
+@media screen and (max-width: 319px) {
+    .home {
+        flex-direction: column;
+        padding: 0 1%;
+        justify-content: flex-start;
+        text-align: center;
+        height: 100vh;
+        overflow: hidden;
+        gap: 5px;
+    }
+    
+    .content {
+        text-align: center;
+        align-items: center;
+        margin-right: 0;
+        max-width: 100%;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .title {
+        font-size: 1.2rem;
+        text-align: center;
+        margin-bottom: 0.3rem;
+    }
+    
+    .description {
+        font-size: 0.7rem;
+        text-align: center;
+        margin-bottom: 0.3rem;
+        line-height: 1.1;
+    }
+    
+    .coursesButton {
+        margin: 0 auto;
+        font-size: 0.7rem;
+        padding: 3px 8px;
+        gap: 3px;
+        border-radius: 8px;
+    }
+    
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .homeImage {
+        width: 98vw;
+        height: 15vh;
+    }
+}
+
+/* Landscape Orientation for Mobile */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .home {
+        padding: 40px 5% 0;
+        gap: 15px;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .description {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .homeImage {
+        height: 60vh;
+    }
+}
+
+/* Very Small Height Screens */
+@media screen and (max-height: 400px) {
+    .home {
+        padding: 20px 3% 0;
+        gap: 10px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .description {
+        font-size: 0.8rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .homeImage {
+        height: 50vh;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .home {
+        padding: 76px 16px 18px;
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .content {
+        margin-right: 0;
+        max-width: 520px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .title {
+        font-size: clamp(1.9rem, 8vw, 3rem);
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .description {
+        font-size: 1rem;
+        margin-bottom: 0.8rem;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    .coursesButton {
+        align-self: center;
+    }
+
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+    }
+
+    .homeImage {
+        width: min(480px, 92vw);
+        height: auto;
+        max-height: 40vh;
+    }
+
+    .spinnerWrap {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 768px) and (orientation: landscape) {
+    .home {
+        padding: 72px 16px 16px;
+    }
+
+    .homeImage {
+        max-height: 58vh;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .home {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 90px 16px 24px;
+        height: auto;
+        min-height: 100vh;
+        gap: 14px;
+    }
+
+    .content {
+        margin-right: 0;
+        max-width: 680px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .title {
+        text-align: center;
+    }
+
+    .description {
+        text-align: center;
+    }
+
+    .imageSection {
+        padding-left: 0;
+        margin-left: 0;
+        min-width: auto;
+        width: 100%;
+    }
+
+    .homeImage {
+        width: min(680px, 92vw);
+        height: auto;
+        max-height: 52vh;
+    }
+}

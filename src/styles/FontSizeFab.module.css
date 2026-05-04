@@ -1,0 +1,148 @@
+@import './variables.css';
+
+.wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.panel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.mainButton,
+.controlButton {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+  color: var(--text-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(12px);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: auto;
+  padding: 0;
+}
+
+.mainButton {
+  width: 54px;
+}
+
+.mainText {
+  font-weight: 900;
+  font-size: 0.92rem;
+  margin-right: 6px;
+  letter-spacing: 0.2px;
+}
+
+.mainButton:hover:not(:disabled),
+.controlButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary-color) 40%, var(--border-color));
+  box-shadow: var(--shadow-2), var(--glow-primary);
+}
+
+.mainButton:active:not(:disabled),
+.controlButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.controlButton {
+  background: var(--surface-2);
+}
+
+.controlButtonActive {
+  border-color: color-mix(in srgb, var(--primary-color) 55%, var(--border-color));
+  box-shadow: var(--shadow-2), var(--glow-primary);
+}
+
+.dangerButton {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 57, 53, 0.55);
+  background: var(--surface-2);
+  color: #e53935;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(12px);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: auto;
+  padding: 0;
+}
+
+.dangerButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-2), 0 18px 50px rgba(229, 57, 53, 0.18);
+}
+
+.dangerButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-1);
+}
+
+.status {
+  margin-top: 10px;
+  pointer-events: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--muted-text);
+  font-weight: 800;
+  max-width: 320px;
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(12px);
+}
+
+.error {
+  margin-top: 10px;
+  pointer-events: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(229, 57, 53, 0.45);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  color: #e53935;
+  font-weight: 900;
+  max-width: 320px;
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(12px);
+}
+
+.controlButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-1);
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .mainButton,
+  .controlButton,
+  .dangerButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mainButton {
+    width: 52px;
+  }
+}

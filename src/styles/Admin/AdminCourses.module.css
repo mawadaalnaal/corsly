@@ -1,0 +1,272 @@
+/* Container */
+.adminContainer {
+  min-width: 1000px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: var(--secondary-color, #fefefe);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px var(--primary-dark-shadow, rgba(19, 0, 93, 0.46));
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  direction: rtl;
+  text-align: right;
+  color: var(--text-color, #000);
+}
+
+/* Headings */
+.heading {
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark, hsl(252, 100%, 18%));
+  font-weight: 700;
+}
+
+/* Loading */
+.loadingText {
+  color: var(--primary-dark);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+/* Course List */
+.courseList {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.courseItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background-color: var(--accent-color, #e6e6e6);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+/* Delete Button */
+.deleteBtn {
+  background-color: #e53935;
+  color: var(--on-primary, #fff);
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(229, 57, 53, 0.5);
+}
+
+.deleteBtn:hover {
+  background-color: #c62828;
+  box-shadow: 0 4px 8px rgba(198, 40, 40, 0.7);
+}
+
+/* Form */
+.formContainer {
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  background: var(--accent-color, #fafafa);
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.backBtn {
+  background: var(--primary-dark);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+.backBtn:hover {
+  background: var(--primary-color);
+  transform: translateX(-2px);
+}
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+}
+
+.formTitle {
+  
+  padding: 3rem 2rem;
+  color: var(--primary-dark, hsl(252, 100%, 18%));
+  font-weight: 700;
+  text-align: right;
+}
+
+.inputField,
+.textAreaField,
+.selectField {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1.8px solid var(--primary-dark);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.inputField:focus,
+.textAreaField:focus,
+.selectField:focus {
+  border-color: var(--primary-dark, hsl(252, 100%, 18%));
+  outline: none;
+  background-color: var(--secondary-color, #fff);
+}
+
+/* Textarea */
+.textAreaField {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Button */
+.submitButton {
+  background-color: var(--primary-dark);
+  color: var(--on-primary, #fff);
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 700;
+  box-shadow: 0 4px 8px var(--primary-dark-shadow, rgba(19, 0, 93, 0.46));
+}
+
+.submitButton:disabled {
+  background-color: var(--accent-color, #e6e6e6);
+  cursor: not-allowed;
+  color: var(--primary-color, #678af4);
+  box-shadow: none;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--primary-dark, hsl(252, 100%, 18%));
+  box-shadow: 0 6px 14px var(--primary-dark-shadow, rgba(19, 0, 93, 0.46));
+}
+
+/* Errors */
+.errorBox {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #d32f2f;
+  text-align: right;
+}
+/* Modal overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* Modal content */
+.modalContent {
+  background-color: var(--secondary-color, white);
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+/* زر إضافة كورس */
+.addCourseBtn {
+  background-color: var(--primary-dark);
+  color: var(--on-primary, #fff);
+  padding: 0.6rem 1.5rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 8px var(--primary-dark-shadow, rgba(19, 0, 93, 0.46));
+  margin-bottom: 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.addCourseBtn:hover {
+  background-color: var(--primary-color);
+}
+
+/* جدول الكورسات */
+.courseTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-weight: 600;
+}
+
+.courseTable th,
+.courseTable td {
+  border: 1px solid var(--accent-color, #e6e6e6);
+  padding: 0.8rem 1rem;
+  text-align: right;
+}
+
+.courseTable th {
+  background-color: var(--primary-dark);
+  color: var(--on-primary, #fff);
+}
+
+/* إعادة استخدام أزرار الحذف */
+.deleteBtn {
+  background-color: #e53935;
+  color: var(--on-primary, #fff);
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(229, 57, 53, 0.5);
+}
+
+.deleteBtn:hover {
+  background-color: #c62828;
+  box-shadow: 0 4px 8px rgba(198, 40, 40, 0.7);
+}
+
+/* منبثقة */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background-color: var(--secondary-color, white);
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.paginationBtn{
+  color: var(--text-color);
+}

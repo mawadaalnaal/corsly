@@ -1,0 +1,200 @@
+@import './variables.css';
+
+.chatContainer {
+  width: min(1100px, 92%);
+  margin: 96px auto 28px;
+  padding: 16px;
+  background: var(--surface-1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-color);
+  direction: rtl;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  object-fit: cover;
+  filter: var(--media-filter);
+}
+
+.headerTitle {
+  font-weight: 900;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.headerSubtitle {
+  font-size: 0.9rem;
+  color: var(--muted-text);
+  margin-top: 2px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-2) 92%, transparent);
+  color: var(--muted-text);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.messagesList {
+  flex: 1;
+  min-height: 420px;
+  max-height: 62vh;
+  overflow: auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background:
+    radial-gradient(600px 240px at 70% 10%, color-mix(in srgb, var(--primary-color) 16%, transparent), transparent 65%),
+    radial-gradient(600px 240px at 20% 0%, color-mix(in srgb, var(--primary-dark) 12%, transparent), transparent 65%),
+    color-mix(in srgb, var(--surface-2) 92%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.messageItem {
+  max-width: min(620px, 92%);
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(10px);
+}
+
+.messageItem.user {
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--primary-color) 22%, transparent),
+      color-mix(in srgb, var(--primary-dark) 16%, transparent)
+    ),
+    color-mix(in srgb, var(--surface-1) 92%, transparent);
+}
+
+.messageItem.gemini {
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--accent-color) 18%, transparent),
+      color-mix(in srgb, var(--secondary-color) 18%, transparent)
+    ),
+    color-mix(in srgb, var(--surface-1) 92%, transparent);
+}
+
+.messageText {
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.75;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.emptyState {
+  color: var(--muted-text);
+  font-weight: 700;
+  text-align: center;
+  padding: 28px 10px;
+}
+
+.inputContainer {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+}
+
+.inputField {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--text-color);
+  min-width: 0;
+}
+
+.inputField:focus {
+  border-color: color-mix(in srgb, var(--primary-color) 45%, var(--border-color));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus-ring) 35%, transparent);
+}
+
+.sendButton {
+  background: var(--primary-dark);
+  border: none;
+  color: var(--on-primary);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--glow-primary);
+  white-space: nowrap;
+}
+
+.sendButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--primary-color);
+}
+
+.sendButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .chatContainer {
+    width: 94%;
+    padding: 14px;
+  }
+
+  .messagesList {
+    min-height: 360px;
+  }
+}

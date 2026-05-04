@@ -1,0 +1,62 @@
+.themeToggle {
+  --size: 50px;
+  margin-top: 0.3rem;
+  position: relative;
+}
+
+.themeToggle input[type="checkbox"] {
+  -webkit-appearance: none;
+  width: var(--size);
+  height: calc(var(--size) / 2);
+  background-color: #fff;
+  border: 3px solid #fff;
+  border-radius: 30px 100px 100px 100px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.5s;
+}
+
+.themeToggle input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  width: calc(var(--size) / 2);
+  height: calc(var(--size) / 2);
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scale(0.7);
+  border: 3px solid var(--primary-dark);
+  border-radius: 30px 100px 100px 100px;
+  background-color: var(--primary-dark);
+  box-sizing: border-box;
+  transition: all 0.5s;
+}
+
+.themeToggle input[type="checkbox"]:checked {
+  background-color: var(--primary-dark);
+  border-radius: 100px 100px 30px 100px;
+}
+
+.themeToggle input[type="checkbox"]:checked::before {
+  left: 50%;
+  background-color: #fff;
+  border-radius: 100px 100px 30px 100px;
+}
+
+
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .themeToggle {
+    --size: 45px;
+    margin-left: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .themeToggle {
+    --size: 40px;
+    margin-left: 0.3rem;
+  }
+} 

@@ -1,0 +1,406 @@
+@import './variables.css';
+
+.page {
+  direction: rtl;
+  padding: 96px 18px 28px;
+}
+
+.shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--text-color);
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--muted-text);
+  font-weight: 700;
+}
+
+.hero {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-2);
+  padding: 18px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 260px at 92% 18%, color-mix(in srgb, var(--primary-color) 26%, transparent), transparent 68%),
+    radial-gradient(520px 260px at 14% 82%, color-mix(in srgb, var(--primary-dark) 18%, transparent), transparent 70%);
+  filter: blur(24px);
+  opacity: 0.9;
+}
+
+.heroLeft {
+  position: relative;
+  min-width: 0;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--muted-text);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-1);
+}
+
+.heroRight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quickButton,
+.primaryQuickButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--text-color);
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(12px);
+  white-space: nowrap;
+}
+
+.quickButton:hover,
+.primaryQuickButton:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary-color) 35%, var(--border-color));
+  box-shadow: var(--shadow-2), var(--glow-primary);
+}
+
+.primaryQuickButton {
+  background: var(--primary-dark);
+  color: var(--on-primary);
+  border-color: transparent;
+  box-shadow: var(--glow-primary);
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metricCard,
+.metricCardWide {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  padding: 14px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.metricCard::before,
+.metricCardWide::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  background:
+    radial-gradient(320px 200px at 90% 20%, color-mix(in srgb, var(--primary-color) 22%, transparent), transparent 72%),
+    radial-gradient(280px 200px at 10% 90%, color-mix(in srgb, var(--primary-dark) 14%, transparent), transparent 72%);
+  filter: blur(22px);
+  opacity: 0.55;
+}
+
+.metricTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+}
+
+.metricIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  color: var(--primary-color);
+  box-shadow: var(--shadow-1);
+}
+
+.metricLabel {
+  color: var(--muted-text);
+  font-weight: 900;
+  position: relative;
+}
+
+.metricValue {
+  margin-top: 6px;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--text-color);
+  position: relative;
+}
+
+.metricFoot {
+  margin-top: 12px;
+  position: relative;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--muted-text);
+  font-weight: 900;
+  box-shadow: var(--shadow-1);
+}
+
+.metricCardWide {
+  grid-column: span 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+
+.wideLeft {
+  position: relative;
+}
+
+.wideSub {
+  margin-top: 6px;
+  color: var(--muted-text);
+  font-weight: 700;
+}
+
+.wideMeta {
+  margin-top: 12px;
+}
+
+.wideRight {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ring {
+  width: 120px;
+  height: 120px;
+}
+
+.ringBg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--border-color) 75%, transparent);
+  stroke-width: 12;
+}
+
+.ringFg {
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--primary-color) 25%, transparent));
+}
+
+.ringText {
+  fill: var(--text-color);
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.layout {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 12px;
+}
+
+.main,
+.sideCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  padding: 14px;
+  backdrop-filter: blur(12px);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-weight: 900;
+  color: var(--text-color);
+  font-size: 1.15rem;
+}
+
+.table {
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.tableRow {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  padding: 12px;
+}
+
+.rowTitle {
+  font-weight: 900;
+  color: var(--text-color);
+  line-height: 1.4;
+}
+
+.rowRight {
+  margin-top: 10px;
+}
+
+.rowPercent {
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+.rowBar {
+  margin-top: 8px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--border-color) 60%, transparent);
+  overflow: hidden;
+}
+
+.rowFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-dark), var(--primary-color));
+  box-shadow: var(--glow-primary);
+  transition: width 0.6s ease;
+}
+
+.rowMeta {
+  margin-top: 8px;
+  color: var(--muted-text);
+  font-weight: 800;
+}
+
+.sideTitle {
+  font-weight: 900;
+  color: var(--text-color);
+  font-size: 1.05rem;
+}
+
+.sideText {
+  margin-top: 10px;
+  color: var(--muted-text);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.shortcuts {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-2);
+  color: var(--text-color);
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shortcut:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--primary-color) 35%, var(--border-color));
+  box-shadow: var(--shadow-2), var(--glow-primary);
+}
+
+.loading,
+.emptyState {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  color: var(--muted-text);
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricCardWide {
+    grid-column: auto;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

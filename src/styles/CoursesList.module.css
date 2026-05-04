@@ -1,0 +1,33 @@
+@import './variables.css';
+
+.container {
+    padding: 2rem;
+    max-width: 130vw; /* Ensure the container takes full width */
+    margin: 0 auto;
+    overflow-y: auto;
+    min-height: 100vh;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

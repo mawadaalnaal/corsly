@@ -1,0 +1,542 @@
+.container {
+    padding: 120px 8% 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 70px;
+    position: relative;
+
+    direction: rtl; /* ⭐ مهم */
+}
+
+/* ================= PATH HEADER ================= */
+.pathHeader {
+    text-align: right;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.title {
+    font-size: 3.4rem;
+    font-family: var(--font-display);
+    color: var(--text-color);
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.pathDescription {
+    font-size: 1.25rem;
+    color: var(--muted-text);
+    line-height: 2;
+    opacity: 0.95;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.stepperShell {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(12px);
+    padding: 16px 14px;
+    overflow: hidden;
+    --step-size: 48px;
+    --step-top: 6px;
+    max-width: 980px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.stepper {
+    list-style: none;
+    margin: 0;
+    padding: 6px 6px 2px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    overflow: hidden;
+    position: relative;
+    direction: rtl;
+}
+
+.stepper::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--step-top) + (var(--step-size) / 2));
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(to left, var(--primary-color) var(--progress, 0%), rgba(103, 138, 244, 0.22) var(--progress, 0%));
+}
+
+.stepperSpread {
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+}
+
+.stepperScroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+}
+
+.stepperScroll .stepNode {
+    flex: 0 0 auto;
+    min-width: 160px;
+}
+
+.stepNode {
+    min-width: 0;
+    flex: 0 1 auto;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: var(--step-top);
+}
+
+.stepperSpread .stepNode {
+    min-width: 110px;
+}
+
+.stepBtn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.stepBtn:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 4px var(--focus-ring);
+    border-radius: 999px;
+}
+
+.stepCircle {
+    width: var(--step-size);
+    height: var(--step-size);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--surface-2);
+    border: 2px solid rgba(103, 138, 244, 0.28);
+    box-shadow: 0 0 0 6px rgba(103, 138, 244, 0.10);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.stepNumber {
+    font-weight: 900;
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+.stepLabel {
+    margin-top: 10px;
+    color: var(--muted-text);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 160px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.stepNodeActive .stepCircle {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: var(--glow-primary);
+    transform: translateY(-1px);
+}
+
+.stepNodeActive .stepNumber {
+    color: var(--on-primary);
+}
+
+.stepNodeActive .stepLabel {
+    color: var(--text-color);
+}
+
+.stepNodeDone .stepCircle {
+    background: rgba(103, 138, 244, 0.14);
+    border-color: rgba(103, 138, 244, 0.60);
+    box-shadow: 0 0 0 6px rgba(103, 138, 244, 0.14);
+}
+
+.activeStepCard {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(12px);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    max-width: 980px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.activeStepCard::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0.9;
+}
+
+.activeStepLayout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    grid-template-areas: "info courses";
+    gap: 22px;
+    align-items: start;
+    direction: ltr;
+}
+
+.activeStepInfo {
+    grid-area: info;
+    min-width: 0;
+    direction: rtl;
+    padding-left: 6px;
+}
+
+.activeStepCourses {
+    grid-area: courses;
+    min-width: 0;
+    direction: rtl;
+    padding-right: 6px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.activeCourses {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.activeStepHeader {
+    text-align: right;
+    margin-bottom: 18px;
+}
+
+.activeStepMeta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.activeStepBadge {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(103, 138, 244, 0.14);
+    border: 1px solid rgba(103, 138, 244, 0.30);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.activeStepBadgeMuted {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-color);
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.activeStepTitle {
+    margin: 0;
+    font-size: 1.85rem;
+    color: var(--text-color);
+    line-height: 1.4;
+    font-weight: 900;
+}
+
+.activeStepDesc {
+    margin: 10px 0 0;
+    font-size: 1.05rem;
+    color: var(--muted-text);
+    line-height: 2;
+    max-width: 100%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.emptyState {
+    text-align: center;
+    color: var(--muted-text);
+    padding: 18px 16px;
+}
+
+.emptyCourses {
+    color: var(--muted-text);
+    font-size: 0.98rem;
+    padding: 14px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px dashed rgba(103, 138, 244, 0.30);
+}
+
+/* ================= STEPS ================= */
+.stepsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* ================= STEP CARD ================= */
+.stepBox {
+    background: var(--surface-1);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(12px);
+    transition: all 0.35s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.stepBox::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0.9;
+}
+
+.stepBox:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-2);
+}
+
+/* ================= STEP HEADER ================= */
+.stepHeader {
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+/* STEP TITLE */
+.stepTitle {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    line-height: 1.4;
+    position: relative;
+}
+
+/* رقم الخطوة بشكل احترافي */
+.stepTitle::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 10px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(103, 138, 244, 0.15);
+    vertical-align: middle;
+}
+
+/* STEP DESCRIPTION */
+.stepDescription {
+    font-size: 1.05rem;
+    color: var(--muted-text);
+    line-height: 1.9;
+    max-width: 90%;
+}
+
+/* ================= COURSES ================= */
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 18px;
+  
+}
+
+/* COURSE WRAPPER */
+.courseWrapper {
+    display: flex;
+    flex-direction: column;
+  
+}
+
+/* META INFO */
+.courseMeta {
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+    font-size: 0.9rem;
+    color: var(--muted-text);
+    padding: 0 5px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    .container {
+        padding: 100px 5% 40px;
+        gap: 50px;
+    }
+
+    .title {
+        font-size: 2.05rem;
+        text-align: right;
+    }
+
+    .pathDescription {
+        text-align: right;
+        font-size: 1.05rem;
+    }
+
+    .stepBox {
+        padding: 20px;
+    }
+
+    .stepTitle {
+        font-size: 1.4rem;
+    }
+
+    .stepDescription {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    .courses {
+        grid-template-columns: 1fr;
+    }
+
+    .stepperShell {
+        padding: 12px 10px;
+        --step-size: 42px;
+        --step-top: 4px;
+        min-height: 120px;
+    }
+
+    .stepLabel {
+        max-width: 110px;
+        font-size: 0.9rem;
+        -webkit-line-clamp: 1;
+    }
+
+    .activeStepCard {
+        padding: 16px;
+    }
+
+    .activeStepLayout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "info"
+            "courses";
+    }
+
+    .activeStepTitle {
+        font-size: 1.45rem;
+        text-align: right;
+    }
+
+    .activeStepDesc {
+        font-size: 0.98rem;
+        max-width: 100%;
+        text-align: right;
+    }
+
+    .courseMeta {
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 640px) {
+    .title {
+        font-size: 1.85rem;
+        text-align: right;
+    }
+
+    .pathDescription {
+        font-size: 1rem;
+        text-align: right;
+    }
+
+    .stepperShell {
+        --step-size: 38px;
+        --step-top: 2px;
+        min-height: 112px;
+    }
+
+    .stepperSpread {
+        gap: 10px;
+    }
+
+    .stepper::before {
+        left: 12px;
+        right: 12px;
+    }
+
+    .stepLabel {
+        display: none;
+    }
+
+    .stepNodeActive .stepLabel {
+        display: -webkit-box;
+        max-width: 150px;
+        font-size: 0.86rem;
+        -webkit-line-clamp: 1;
+    }
+}
+
+@media (max-width: 420px) {
+    .title {
+        font-size: 1.65rem;
+        text-align: right;
+    }
+
+    .pathDescription {
+        font-size: 0.95rem;
+        text-align: right;
+    }
+
+    .stepperShell {
+        padding: 12px 10px;
+        --step-size: 36px;
+        --step-top: 2px;
+        min-height: 108px;
+    }
+
+    .stepLabel {
+        display: none;
+    }
+
+    .stepNodeActive .stepLabel {
+        display: -webkit-box;
+        max-width: 150px;
+        font-size: 0.84rem;
+        -webkit-line-clamp: 1;
+    }
+}

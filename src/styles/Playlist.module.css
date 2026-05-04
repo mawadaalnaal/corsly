@@ -1,0 +1,149 @@
+.page {
+  padding: 30px;
+  min-height: 100vh;
+  background: var(--app-bg);
+  background-image: var(--app-bg-image);
+  background-size: var(--app-bg-size);
+  color: var(--text-color);
+  font-family: var(--font-family);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  margin-bottom: 25px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+  margin-top: 3rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+}
+
+.subtitle {
+  margin: 5px 0 0;
+  color: var(--muted-text);
+}
+
+/* BACK BUTTON */
+.backBtn {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  color: var(--on-primary);
+  text-decoration: none;
+  box-shadow: var(--glow-primary);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: var(--surface-1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-1);
+  border: 1px solid var(--border-color);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2);
+}
+
+/* THUMB */
+.thumb img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* INFO */
+.info {
+  padding: 14px;
+}
+
+.index {
+  font-size: 12px;
+  color: var(--muted-text);
+}
+
+.videoTitle {
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+
+/* BUTTON */
+.watchBtn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  color: var(--on-primary);
+  cursor: pointer;
+}
+
+/* LOADING */
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: var(--muted-text);
+}
+
+/* MODAL */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  backdrop-filter: blur(6px);
+}
+
+.modal {
+  width: 90%;
+  max-width: 900px;
+  background: var(--surface-1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-2);
+}
+
+/* iframe */
+.iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+}
+
+/* close button */
+.closeBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary-color);
+  color: var(--on-primary);
+  cursor: pointer;
+}

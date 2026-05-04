@@ -1,0 +1,172 @@
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, 
+  rgb(19, 0, 93) 0%, rgb(19, 0, 93) 55%, rgba(255, 255, 255, 0) 100%);
+  color: #1f2430;
+  padding: 1.25rem 1rem 1rem;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 0 14px 28px rgba(31, 36, 48, 0.18);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.5rem 1.1rem;
+}
+
+.brandMark {
+  width: 52px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 22px rgba(31, 36, 48, 0.16);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #2a2e3f;
+  text-transform: lowercase;
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.link {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  transition: background 0.25s ease, color 0.25s ease;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #2a2e3f;
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.active svg {
+  color: #2a2e3f;
+}
+
+.button {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+}
+
+/* تابلت */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem;
+    justify-content: space-around;
+    position: relative;
+    box-shadow: none;
+  }
+
+  .sidebar ul {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sidebar ul li {
+    margin: 0;
+  }
+
+  .userDetails {
+    display: none;
+  }
+}
+
+/* موبايل - ناف بار أفقي بأسفل الصفحة */
+@media (max-width: 768px) {
+  .sidebar {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.5rem;
+    width: 100%;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    z-index: 200;
+  }
+
+  .sidebar ul {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .sidebar ul li a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+    justify-content: center;
+  }
+
+  .userDetails {
+    display: none;
+  }
+}
+
+/* شاشات أصغر */
+@media (max-width: 480px) {
+  .sidebar ul li a {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.5rem;
+  }
+}
