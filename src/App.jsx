@@ -38,6 +38,7 @@ function AppContent() {
   const isAdminRoute = location.pathname.startsWith('/admin');
   const [installEvent, setInstallEvent] = useState(null);
   const [isAppInstalled, setIsAppInstalled] = useState(false);
+  const [installHintOpen, setInstallHintOpen] = useState(false);
 
   useEffect(() => {
     const checkInstalled = () => {
@@ -68,7 +69,17 @@ function AppContent() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!installHintOpen) return undefined;
+    const t = window.setTimeout(() => setInstallHintOpen(false), 7000);
+    return () => window.clearTimeout(t);
+  }, [installHintOpen]);
+
+  const isAndroid =
+    typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
+
   const canInstall = Boolean(installEvent) && !isAppInstalled;
+  const shouldShowInstallButton = !isAdminRoute && (canInstall || (isAndroid && !isAppInstalled));
 
   const handleInstall = async () => {
     if (!installEvent) return;
@@ -78,6 +89,14 @@ function AppContent() {
     } finally {
       setInstallEvent(null);
     }
+  };
+
+  const handleInstallClick = () => {
+    if (canInstall) {
+      handleInstall();
+      return;
+    }
+    setInstallHintOpen(true);
   };
 
   return (
@@ -114,19 +133,34 @@ function AppContent() {
 
         </Routes>
       </div>
-      {!isAdminRoute && canInstall && (
-        <button
-          type="button"
-          className="pwaInstallButton"
-          onClick={handleInstall}
-          aria-label="تحميل التطبيق"
-          title="تحميل التطبيق"
-        >
-          <span className="pwaInstallButtonIcon" aria-hidden="true">
-            <FiDownload />
-          </span>
-          <span className="pwaInstallButtonText">تحميل التطبيق</span>
-        </button>
+      {shouldShowInstallButton && (
+        <>
+          <button
+            type="button"
+            className="pwaInstallButton"
+            onClick={handleInstallClick}
+            aria-label="تحميل التطبيق"
+            title="تحميل التطبيق"
+          >
+            <span className="pwaInstallButtonIcon" aria-hidden="true">
+              <FiDownload />
+            </span>
+            <span className="pwaInstallButtonText">تحميل التطبيق</span>
+          </button>
+          {installHintOpen && !canInstall && (
+            <button
+              type="button"
+              className="pwaInstallHint"
+              onClick={() => setInstallHintOpen(false)}
+            >
+              <div className="pwaInstallHintTitle">تثبيت أندرويد</div>
+              <div className="pwaInstallHintText">
+                افتح الموقع من Chrome (مو من داخل فيسبوك/إنستغرام)، وتأكد إنك مو Incognito.
+                بعدين من ⋮ اختر Add to Home screen / Install app.
+              </div>
+            </button>
+          )}
+        </>
       )}
       <FontSizeFab />
       <UsageTracker />

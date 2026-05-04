@@ -62,6 +62,37 @@
     var(--glow-primary);
 }
 
+.pwaInstallHint {
+  position: fixed;
+  left: 18px;
+  bottom: 72px;
+  z-index: 1200;
+  max-width: min(320px, calc(100vw - 24px));
+  text-align: right;
+  direction: rtl;
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
+  background: color-mix(in srgb, var(--card-bg, #0b1f36) 86%, transparent);
+  color: var(--text-color);
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+}
+
+.pwaInstallHintTitle {
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.pwaInstallHintText {
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  opacity: 0.92;
+}
+
 @media (max-width: 640px) {
   .pwaInstallButton {
     left: 12px;
@@ -83,6 +114,12 @@
   .pwaInstallButtonIcon svg {
     width: 18px;
     height: 18px;
+  }
+
+  .pwaInstallHint {
+    left: 12px;
+    bottom: 68px;
+    max-width: min(320px, calc(100vw - 16px));
   }
 }
 
